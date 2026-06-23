@@ -55,9 +55,8 @@ export default function App() {
       </div>
 
       {/* 3D WebGL Background Canvas */}
-      <div className="absolute inset-0 z-0 opacity-80 mix-blend-screen">
-        <Canvas camera={{ position: [0, 0, 4], fov: 50 }} dpr={[1, 2]}>
-          <ambientLight intensity={0.1} />
+      <div className="absolute inset-0 z-0">
+        <Canvas camera={{ position: [0, 0, 1] }}>
           <EtchingShader />
         </Canvas>
       </div>
