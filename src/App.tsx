@@ -4,7 +4,7 @@
  */
 
 import { Canvas } from '@react-three/fiber';
-import EtchingShader from './components/EtchingShader';
+import LogoParticles from './components/LogoParticles';
 
 export default function App() {
   return (
@@ -54,24 +54,26 @@ export default function App() {
         <div className="w-8 md:w-12 h-[1px] bg-[#c5a059] ml-auto opacity-0 animate-fade-in" style={{ animationDelay: '1.4s' }}></div>
       </div>
 
-      {/* 3D WebGL Background Canvas */}
+      {/* Living logo — the «Миссливуд» mark rebuilt as an interactive point cloud */}
       <div className="absolute inset-0 z-0">
-        <Canvas camera={{ position: [0, 0, 1] }}>
-          <EtchingShader />
+        <Canvas
+          orthographic
+          camera={{ position: [0, 0, 100], zoom: 1, near: 0.1, far: 1000 }}
+          gl={{ antialias: true, alpha: true }}
+          dpr={[1, 2]}
+        >
+          <LogoParticles />
         </Canvas>
       </div>
 
-      {/* Typography Overlay CENTER */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-20">
-        <div className="relative flex flex-col items-center text-center opacity-0 animate-fade-in w-full translate-y-16 lg:translate-y-0">
-          <h1 className="font-serif italic text-6xl md:text-7xl lg:text-[100px] leading-none text-[#d4c5b0] mb-2 drop-shadow-sm">
-            Миссливуд
-          </h1>
-          <div className="h-[1px] w-32 md:w-48 bg-[#c5a059] mb-4"></div>
-          <p className="font-sans text-[10px] md:text-[14px] uppercase tracking-[0.4em] md:tracking-[0.8em] font-bold text-[#c5a059] px-4 max-w-sm md:max-w-lg text-center">
-            ваша красота для нас превыше всего
-          </p>
-        </div>
+      {/* Accessible heading (the visible wordmark is rendered by the particles) */}
+      <h1 className="sr-only">Миссливуд — ваша красота для нас превыше всего</h1>
+
+      {/* Interaction hint */}
+      <div className="absolute inset-x-0 top-[58%] flex justify-center pointer-events-none select-none z-20">
+        <p className="font-sans text-[8px] md:text-[10px] uppercase tracking-[0.4em] text-[#c5a059] opacity-0 animate-fade-in" style={{ animationDelay: '2.4s' }}>
+          наведите курсор · зажмите, чтобы рассеять
+        </p>
       </div>
 
       {/* Footer */}
